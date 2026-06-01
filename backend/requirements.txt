@@ -1,0 +1,22 @@
+# SD 1.5 LoRA - RTX 4060 8GB
+# 권장 env: conda py311_pt (torch 2.8+cu128 이미 설치됨)
+# 이 목록은 신규 환경 구성용. py311_pt에는 diffusers만 추가하면 됨:
+#   ~/miniconda3/envs/py311_pt/bin/pip install "diffusers>=0.36.0"
+
+torch>=2.4
+torchvision>=0.19
+diffusers>=0.36.0
+transformers>=4.46
+accelerate>=1.0
+peft>=0.17.0          # LoHa/LoKr(LyCORIS, 2단계) 지원 위해 >=0.17
+safetensors>=0.4
+bitsandbytes>=0.43    # 8bit AdamW
+Pillow>=9.0
+tqdm>=4.64
+# xformers  # 선택. 없으면 PyTorch SDPA로 자동 fallback
+
+# --- Web API (3.5단계) ---
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9   # UploadFile
+pynvml>=11.5              # GPU 상태 (torch 없이)
